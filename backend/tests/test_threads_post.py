@@ -157,9 +157,9 @@ def test_a_game_is_announced_only_once_a_version_plays_in_france(tmp_path, monke
     game waits for one, however long, and is left at the end of its window."""
     ok = threads(lambda: {"id": "1"})
     assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=9)["posted"]
-    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=47)["posted"]
-    assert run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=47)["posted"]
-    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=49)["posted"]  # too old: left
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=23)["posted"]
+    assert run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=23)["posted"]
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=25)["posted"]  # too old: left
 
 
 def test_an_nba_game_waits_for_beins_video_and_links_its_page(monkeypatch):
@@ -177,3 +177,37 @@ def test_an_nba_game_waits_for_beins_video_and_links_its_page(monkeypatch):
               "url": f"https://ralenti.app/match/nba/2026-12-29-spurs-{a.lower()}/"} for a in ("Heat", "Nets")]
     out = tp.nba_posts(feed, pages)
     assert [(p["slug"], p["url"]) for p in out] == [("nba-1", "https://ralenti.app/match/nba/2026-12-29-spurs-heat/")]
+
+
+def test_ligue_1_has_three_days_and_the_rest_one():
+    """The user, 31 Dec 2026: « 72h pour la ligue 1 seulement. 24h pour le reste. »"""
+    assert tp.window({"league": "ligue1"}) == 72 * 3600
+    assert tp.window({"league": "ucl"}) == 48 * 3600  # the user, 31 Dec 2026: « oui » to the content agent's question
+    assert {tp.window({"league": x}) for x in ("epl", "laliga", "nba", "bundesliga")} == {24 * 3600}
+
+
+def test_a_game_noted_three_is_not_to_be_missed():
+    p = {"league": "epl", "home": "Brentford", "away": "Newcastle", "round": "18e journée", "versions": 12, "here": 4,
+         "url": "https://ralenti.app/match/epl/x/", "note": 3}
+    assert tp.message(p) == ("Résumé Brentford – Newcastle\n#PremierLeague · 18e journée\n\nÀ ne pas rater.\n"
+                             "12 versions, dont 4 visibles en France.\nhttps://ralenti.app/match/epl/x/")
+    assert "rater" not in tp.message({**p, "note": 2}) and "rater" not in tp.message({k: v for k, v in p.items() if k != "note"})
+    assert "À ne pas rater.\n" in tp.message({**p, "league": "nba"})
+
+
+def test_the_game_with_the_most_points_goes_first_then_the_oldest(tmp_path, monkeypatch):
+    """The user, 31 Dec 2026: « je valide ce système de points »: the two clubs' standing and the feed's note."""
+    assert tp.points({"home": "PSG", "away": "Lens", "note": 2}) == 7
+    assert tp.points({"home": "Brest", "away": "Metz"}) == 0
+    posts = [{"ids": ["x", "y"]}, {"ids": ["z"]}, {}]
+    tp.noted(posts, {"matches": [{"note": 3, "videos": [{"id": "y"}]}, {"videos": [{"id": "z"}]}]})
+    assert [p["note"] for p in posts] == [3, 0, 0]
+    sent = []
+
+    def answers(method, path, params):
+        if path == "me/threads" and method != "GET":
+            sent.append(params["text"])
+        return threads(lambda: {"id": "1"})(method, path, params)
+    monkeypatch.setitem(tp.STANDING, "Hb", 3)  # game « b » is seen less (run: views 100 - i) and has more points
+    run(tmp_path, monkeypatch, answers, {"posted": {}})
+    assert "Hb – Ab" in sent[0]

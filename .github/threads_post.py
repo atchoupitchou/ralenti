@@ -48,7 +48,21 @@ WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-o
 # threads de ralenti.app poste en Français et s'adresse aux Français. Les résumés diffusés le sont donc en France. »,
 # « il faut toujours au moins un résumé visible en France (peu importe la langue) »): until then it waits, and it is
 # left when its window ends. The total stays in the message, as a teaser.
-WINDOW = 48 * 3600      # a game older than that is not announced any more (the user, 31 Dec 2026: « fenêtre de 48h »; 30 h before)
+# A game older than that is not announced any more (the user, 31 Dec 2026: « 72h pour la ligue 1 seulement. 24h pour
+# le reste. », then « oui » to 48 h for the Champions League; 30 h until then, 48 h for a few hours): the version
+# that plays in France comes a day later for Ligue 1, and later than a day for four in ten Champions League games.
+WINDOW = 24 * 3600
+WINDOWS = {"ligue1": 72 * 3600, "ucl": 48 * 3600}
+# A game the feed notes 3 (the most to see) gets this line, alone above the versions' (the user, 31 Dec 2026: « oui »
+# to the content agent's draft, threads-match-spectaculaire v2). It tells neither the score nor the winner.
+MUST = "À ne pas rater."
+# Which game goes first: the one with the most points, the oldest kick-off among equals (the user, 31 Dec 2026: « je
+# valide ce système de points »; the most watched went first until then). Points: each club's standing, plus the
+# feed's « note » (0 to 3). A mark for the clubs' rank in their league is to come, once the user has set its scale.
+STANDING = {**dict.fromkeys(("PSG", "Marseille", "Lyon", "Real Madrid", "Barcelona", "Arsenal", "Man City", "Man United",
+                             "Liverpool", "Chelsea", "Bayern", "Juventus", "Milan", "Inter"), 3),
+            **dict.fromkeys(("Lens", "Lille", "Monaco", "Nice", "Rennes", "Strasbourg", "Atlético Madrid", "Dortmund",
+                             "Tottenham", "Aston Villa", "Newcastle", "Napoli", "Roma", "Leverkusen"), 2)}
 TRIES = 2               # a game whose message Threads refused is tried once more, then left
 FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a message
 FIGURES_EVERY = 6 * 3600  # between two readings of them
@@ -79,7 +93,22 @@ def message(p: dict) -> str:
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
     name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order
-    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
+    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{MUST + chr(10) if p.get('note') == 3 else ''}{count}\n{p['url']}"
+
+
+def window(p: dict) -> int:
+    return WINDOWS.get(p["league"], WINDOW)
+
+
+def points(p: dict) -> int:
+    return STANDING.get(p["home"], 0) + STANDING.get(p["away"], 0) + (p.get("note") or 0)
+
+
+def noted(posts: list[dict], feed: dict) -> None:
+    """Gives each page's game the feed's « note »: a page and a feed's game are the same when they share a video."""
+    notes = {v["id"]: m.get("note") or 0 for m in feed.get("matches", []) for v in m["videos"]}
+    for p in posts:
+        p["note"] = max((notes.get(i, 0) for i in p.get("ids", [])), default=0)
 
 
 def nba_qualified() -> set[str]:
@@ -122,7 +151,7 @@ def nba_posts(feed: dict, pages: list[dict] = ()) -> list[dict]:
         out.append({"league": "nba", "league_name": "NBA", "slug": m["id"], "home": m["home"], "away": m["away"],
                     "url": page["url"], "round": "Saison régulière", "stage": None,
                     "kickoff": datetime.fromtimestamp(ts, timezone.utc).isoformat(), "versions": len(vs),
-                    "here": len(here), "official": any(v["src"] in official for v in vs),
+                    "here": len(here), "official": any(v["src"] in official for v in vs), "note": m.get("note") or 0,
                     "views": sum(v.get("views") or 0 for v in vs)})
     return out
 
@@ -212,7 +241,9 @@ def main() -> int:
     pages = [p for p in posts if p["league"] == "nba"]
     posts = [p for p in posts if p["league"] != "nba"]
     if a.feed and a.feed.exists():
-        posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")), pages)
+        feed = json.loads(a.feed.read_text(encoding="utf-8"))
+        noted(posts, feed)
+        posts += nba_posts(feed, pages)
 
     if a.sample:
         for p in sorted(filter(big, posts), key=kickoff, reverse=True)[:a.sample]:
@@ -278,7 +309,7 @@ def main() -> int:
     failed = st.setdefault("failed", {})
     ready = [p for p in posts if big(p) and f"{p['league']}/{p['slug']}" not in st["posted"]
              and failed.get(f"{p['league']}/{p['slug']}", {}).get("n", 0) < TRIES
-             and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)
+             and now - window(p) < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)
              and p["here"]]
     why = ("night in Paris" if NIGHT[0] <= hour < NIGHT[1] else
            f"{PER_DAY} messages today" if sent_today >= PER_DAY else
@@ -287,7 +318,7 @@ def main() -> int:
     print(f"threads: {len(ready)} big game(s) ready, {sent_today} sent today" + (f"; waiting: {why}" if why else ""))
     if why:
         return 0
-    p = max(ready, key=lambda p: (p["views"], kickoff(p)))  # the most watched first
+    p = max(ready, key=lambda p: (points(p), -kickoff(p)))  # the most points first, then the oldest kick-off
     text = message(p)
     if not live:
         print("threads: THREADS_ENABLED is not 1, would post:\n" + text)
