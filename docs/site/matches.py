@@ -1438,7 +1438,10 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     if league in CUP.CUPS:
         day = e(round_label(m)) + " · "
     when_line = f'{day}{ttime(league, m, "long", e(kickoff(m["date"])))}'
-    if is_night(m):  # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX)
+    # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX). A game that starts
+    # in Paris's day or evening keeps its date alone, « jeudi 31 décembre, 19:00 » (the user, 2 Jan 2027: « Q3) oui »;
+    # UX's round of 1 Jan: Spurs @ Hornets at 19:00 was said to be in the night of the 31st to the 1st).
+    if is_night(m) and not 10 <= when(m["date"]).astimezone(PARIS).hour < 23:
         when_line = f'{e(night_long(m))}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
     fight = m.get("mma")  # an MMA bout: its night for a round, its result for a score
     if fight:
