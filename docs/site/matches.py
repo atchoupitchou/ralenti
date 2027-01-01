@@ -1441,8 +1441,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX). A game that starts
     # in Paris's day or evening keeps its date alone, « jeudi 31 décembre, 19:00 » (the user, 2 Jan 2027: « Q3) oui »;
     # UX's round of 1 Jan: Spurs @ Hornets at 19:00 was said to be in the night of the 31st to the 1st).
-    if is_night(m) and not 10 <= when(m["date"]).astimezone(PARIS).hour < 23:
-        when_line = f'{e(night_long(m))}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
+    if is_night(m):  # no « 92e journée » either: the NBA's matchday counts the season's days
+        daytime = 10 <= when(m["date"]).astimezone(PARIS).hour < 23
+        month = MONTHS[d.month - 1] if fr else TEXTS[L]["months"][d.month - 1]
+        said = nw("dmm", wd=day_name(d), d=d.day, month=month) if daytime else night_long(m)
+        when_line = f'{e(said)}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
     fight = m.get("mma")  # an MMA bout: its night for a round, its result for a score
     if fight:
         when_line = e(mma_sub(m))
@@ -1454,12 +1457,16 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         share = name + tail
         desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
                 f"leur durée, et celles qui passent en France.")
+        if len(vids) == 1:  # forge, 2 Jan 2027: « 1 versions » in 497 pages' descriptions
+            desc = f"La vidéo de {name}, {lname}, {long_date(d)} : 1 version, sa langue, sa durée, et si elle passe en France."
     else:
         date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
         title = T("title_official" if official else "title", name=name, league=lname, date=date,
                   score=f" ({score(s['home'], s['away'])})" if s else "")
         share = T("title_official" if official else "title", name=name, league=lname, date=date, score="")
         desc = T("desc", name=name, league=lname, date=long_date(d), n=len(vids))
+        if len(vids) == 1:  # « 1 version », not « 1 versions »: the count's own singular, the sentence as it is
+            desc = desc.replace(TEXTS[L]["n_versions"][-1].format(n=1), plural("n_versions", 1))
 
     def info(v: dict) -> str:
         """"Le résumé · Canal+ · français · 9 min" (and where it plays, outside French)."""
