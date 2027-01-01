@@ -868,7 +868,7 @@ MOTION_CSS = """
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
 .thru { margin: -.2rem 0 .5rem; font-weight: 600; color: var(--ink); }
-.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; display: inline-block; }
 .r .tab { display: block; font-size: .72rem; color: var(--accent-ink); font-weight: 400; white-space: nowrap; }
 h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25.1%, transparent); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 h1 a.tl:hover { text-decoration-color: var(--accent-line); }
@@ -879,6 +879,7 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .cta.invit .it b { font-size: 1.12em; }
 .cta.invit .btn { white-space: nowrap; }
 @media (max-width: 340px) { .cta.invit .btn { white-space: normal; } }
+@media (max-width: 359px) { .cta.invit:not(.c) { padding: 1rem; } .cta.invit:not(.c) .btn { padding: .6rem 1rem; } }
 .cta.invit.c { padding: .75rem .875rem; gap: .6rem 1rem; }
 .cta.invit.c .it { flex: 1 1 auto; }
 .cta.invit.c .btn { min-height: 2.75rem; padding: .5rem .875rem; }
@@ -1438,8 +1439,14 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     if league in CUP.CUPS:
         day = e(round_label(m)) + " · "
     when_line = f'{day}{ttime(league, m, "long", e(kickoff(m["date"])))}'
-    if is_night(m):  # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX)
-        when_line = f'{e(night_long(m))}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
+    # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX). A game that starts
+    # in Paris's day or evening keeps its date alone, « jeudi 31 décembre, 19:00 » (the user, 2 Jan 2027: « Q3) oui »;
+    # UX's round of 1 Jan: Spurs @ Hornets at 19:00 was said to be in the night of the 31st to the 1st).
+    if is_night(m):  # no « 92e journée » either: the NBA's matchday counts the season's days
+        daytime = 10 <= when(m["date"]).astimezone(PARIS).hour < 23
+        month = MONTHS[d.month - 1] if fr else TEXTS[L]["months"][d.month - 1]
+        said = nw("dmm", wd=day_name(d), d=d.day, month=month) if daytime else night_long(m)
+        when_line = f'{e(said)}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
     fight = m.get("mma")  # an MMA bout: its night for a round, its result for a score
     if fight:
         when_line = e(mma_sub(m))
@@ -1451,12 +1458,16 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         share = name + tail
         desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
                 f"leur durée, et celles qui passent en France.")
+        if len(vids) == 1:  # forge, 2 Jan 2027: « 1 versions » in 497 pages' descriptions
+            desc = f"La vidéo de {name}, {lname}, {long_date(d)} : 1 version, sa langue, sa durée, et si elle passe en France."
     else:
         date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
         title = T("title_official" if official else "title", name=name, league=lname, date=date,
                   score=f" ({score(s['home'], s['away'])})" if s else "")
         share = T("title_official" if official else "title", name=name, league=lname, date=date, score="")
         desc = T("desc", name=name, league=lname, date=long_date(d), n=len(vids))
+        if len(vids) == 1:  # « 1 version », not « 1 versions »: the count's own singular, the sentence as it is
+            desc = desc.replace(TEXTS[L]["n_versions"][-1].format(n=1), plural("n_versions", 1))
 
     def info(v: dict) -> str:
         """"Le résumé · Canal+ · français · 9 min" (and where it plays, outside French)."""
@@ -1548,13 +1559,19 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # and a button on one line, without the sentence between them (the user, 31 Dec 2026, to UX's mock-up: « C, on
     # peut mettre en place rapidement. »): 86 px high on a desktop instead of 148.
     if fr and not any(plays_here(v) for v in vids):
-        inv = ("D’autres résumés passent chez\u00a0toi.", "Ralenti te montre ceux que tu peux regarder sans VPN. Gratuit, sans compte.",
-               "Voir les résumés visibles ici")
+        # No title there, and what a VPN would open (the user, 31 Dec 2026, to the content agent's third draft:
+        # « ça me semble mieux oui. »).
+        # Fourth draft (the user, 2 Jan 2027: « oui, valide cette phrase. »): « visibles hors de France », true of a
+        # league's or a club's own channel too, and where they are.
+        inv = ("", "Ceci dit, il existe une version visible hors de France, accessible grâce à un VPN\u00a0commercial. "
+               "Elle est dans le tableau ci-dessous." if len(vids) == 1 else
+               f"Ceci dit, il existe {len(vids)} versions visibles hors de France, accessibles grâce à un VPN\u00a0commercial. "
+               "Elles sont dans le tableau ci-dessous.", "Voir les résumés d’autres matchs")
     elif fr:
         inv = ("Envie d’en voir d’autres ?", "", "Voir les derniers résumés")
     else:
         inv = (T("invite_h"), "", T("invite_btn"))
-    invite = (f'<div class="cta invit{"" if inv[1] else " c"}"><div class="it"><b>{e(inv[0])}</b>'
+    invite = (f'<div class="cta invit{"" if inv[1] else " c"}"><div class="it">{f"<b>{e(inv[0])}</b>" if inv[0] else ""}'
               f'{f"<span>{e(inv[1])}</span>" if inv[1] else ""}</div>'
               f'<a class="btn" href="/web/">{e(inv[2])}</a></div>')
     linked = e(name) if fight else f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
@@ -1806,6 +1823,11 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
+def fr_n(n: int, word: str) -> str:
+    """« 1 but », « 2 buts », « 0 but »: French counts (forge, 2 Jan 2027: the MLS's final said « 1 buts »)."""
+    return f"{n} {word}{'s' if n > 1 else ''}"
+
+
 def under_way(current: list[dict]) -> tuple[list[dict], list[dict]]:
     """A round's games played, and the games it counts: those put off far from the others are not of its days (the
     league page's box leaves them out too: « 7 matchs », not 9, with two games moved to January)."""
@@ -1969,6 +1991,11 @@ details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem;
   .cards { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-right: var(--gutter); }
   details.nx summary { gap: .25rem .7rem; } details.nx summary .more { margin-left: 0; }
   .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr fit-content(4.6rem); } details.old summary b { width: auto; } details.old summary .x { display: none; } }
+/* A narrow phone: the word of a game put off or to come goes under the score; a cup's, whose names carry their
+   division, below 432 px (forge's measures, 2 Jan 2027: the grid's columns cannot go under their longest word). */
+@media (max-width: 22.49rem) { .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .r.etat .v { grid-column: 2 / -1; text-align: center; } }
+@media (max-width: 26.99rem) { .g:has(.dv) .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .g:has(.dv) .r.etat .v { grid-column: 2 / -1; text-align: center; } }
+@media (max-width: 26.99rem) { .nx .g:has(.dv) .r.etat.av .v { display: none; } }
 """
 LEAGUE_CSS += NBA.CSS  # the sigles, the wider score column, the tabs, the standings
 
@@ -2018,6 +2045,19 @@ def last_round(games: list[dict], others: list[dict] = ()) -> tuple[dict, dateti
         if league_round and abs(d - ds[len(ds) // 2]) > timedelta(days=4):
             continue
         if best is None or d > best[1]:
+            best = (g, d)
+    # A round closed since, none of whose games has a page (one version each, when two make a page): the league page
+    # lists it on top, and the title must not name an older one (the Championship said « J22 (19 déc.) » above
+    # its matchday 25, forge, 2 Jan 2027). Only a league's round, every game of it played, in a league that has videos.
+    status: dict[str, set] = {}
+    for g in [*games, *others]:
+        status.setdefault(round_label(g), set()).add(g.get("status"))
+    for g in others if best else ():
+        r = g.get("round") or {}
+        if r.get("night") or r.get("stage") not in (None, "REGULAR_SEASON", "LEAGUE_STAGE") or not (r.get("md") or g.get("matchday")):
+            continue
+        d, ds = when(g["date"]), sorted(dates[round_label(g)])
+        if status[round_label(g)] == {"FINISHED"} and abs(d - ds[len(ds) // 2]) <= timedelta(days=4) and d > best[1]:
             best = (g, d)
     return best
 
@@ -2243,7 +2283,10 @@ def row(league: str, g: dict) -> str:
     # box). Not « st », the NBA standings' grid (nba.py), which LEAGUE_CSS carries too (forge, 29 Dec 2026).
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):  # put off: greyed in its round (the user, 27 Dec 2026)
         return f'<div class="r nv etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
-    return f'<div class="r etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+    # « av »: the plain « à venir », which a cup's box on top already says in its heading (« 16 matchs · à venir »):
+    # not repeated under each line on a phone (UX, 2 Jan 2027); « reporté au », « bientôt », « en cours » stay.
+    av = " av" if g.get("status") in (None, "SCHEDULED", "TIMED") else ""
+    return f'<div class="r etat{av}" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
 
 
 def cup_tiers(tie: dict) -> tuple[str, str]:
@@ -2283,9 +2326,9 @@ def round_stats(gs: list[dict], versions: bool = True) -> str:
         if versions:
             parts.append(plural("n_versions", sum(len(g.get("videos", [])) for g in gs)))
         return " · ".join(parts)
-    parts = [date_span(gs), f"{n} match{'s' if n > 1 else ''}", f"{sum(goals(g) for g in gs)} buts"]
+    parts = [date_span(gs), f"{n} match{'s' if n > 1 else ''}", fr_n(sum(goals(g) for g in gs), "but")]
     if versions:
-        parts.append(f"{sum(len(g.get('videos', [])) for g in gs)} versions")
+        parts.append(fr_n(sum(len(g.get('videos', [])) for g in gs), "version"))
     return " · ".join(parts)
 
 
@@ -2575,9 +2618,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     def n_goals(gs: list[dict]) -> str:
         if is_night(gs[0]):  # the NBA: its versions
             k = sum(len(g.get("videos", [])) for g in gs)
-            return f"{k} versions" if fr else plural("n_versions", k)
+            return fr_n(k, "version") if fr else plural("n_versions", k)
         k = sum(goals(g) for g in gs)
-        return f"{k} buts" if fr else plural("n_goals", k)
+        return fr_n(k, "but") if fr else plural("n_goals", k)
     cards = "".join(card(l, strip[l], " on" if l == latest else "", n_goals(strip[l])) for l in reversed(labels))
     if current:
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
@@ -2641,7 +2684,7 @@ CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "
               "SEMI_FINALS", "FINAL"]
 BRACKET = CUP_STAGES[-4:]
 CUP_CSS = """
-.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; display: inline-block; }
 .r .tab { display: block; font-size: .72rem; color: var(--accent-ink); font-weight: 400; white-space: nowrap; }
 .tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid color-mix(in srgb, var(--ink) 14.12%, transparent); border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
 .tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: var(--ink2); cursor: pointer; }
