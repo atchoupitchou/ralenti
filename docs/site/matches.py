@@ -1560,9 +1560,12 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     if fr and not any(plays_here(v) for v in vids):
         # No title there, and what a VPN would open (the user, 31 Dec 2026, to the content agent's third draft:
         # « ça me semble mieux oui. »).
-        inv = ("", "Ceci dit, il existe une version proposée par un diffuseur étranger, accessible grâce à un VPN commercial."
-               if len(vids) == 1 else f"Ceci dit, il existe {len(vids)} versions proposées par des diffuseurs étrangers, "
-               "accessibles grâce à un VPN commercial.", "Voir les résumés d’autres matchs")
+        # Fourth draft (the user, 2 Jan 2027: « oui, valide cette phrase. »): « visibles hors de France », true of a
+        # league's or a club's own channel too, and where they are.
+        inv = ("", "Ceci dit, il existe une version visible hors de France, accessible grâce à un VPN\u00a0commercial. "
+               "Elle est dans le tableau ci-dessous." if len(vids) == 1 else
+               f"Ceci dit, il existe {len(vids)} versions visibles hors de France, accessibles grâce à un VPN\u00a0commercial. "
+               "Elles sont dans le tableau ci-dessous.", "Voir les résumés d’autres matchs")
     elif fr:
         inv = ("Envie d’en voir d’autres ?", "", "Voir les derniers résumés")
     else:
