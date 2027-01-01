@@ -879,6 +879,7 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .cta.invit .it b { font-size: 1.12em; }
 .cta.invit .btn { white-space: nowrap; }
 @media (max-width: 340px) { .cta.invit .btn { white-space: normal; } }
+@media (max-width: 359px) { .cta.invit:not(.c) { padding: 1rem; } .cta.invit:not(.c) .btn { padding: .6rem 1rem; } }
 .cta.invit.c { padding: .75rem .875rem; gap: .6rem 1rem; }
 .cta.invit.c .it { flex: 1 1 auto; }
 .cta.invit.c .btn { min-height: 2.75rem; padding: .5rem .875rem; }
