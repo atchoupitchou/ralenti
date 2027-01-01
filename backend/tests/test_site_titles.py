@@ -89,9 +89,23 @@ def test_the_last_round_is_the_last_one_with_a_video():
     assert (g["round"]["md"], d.day) == (17, 20)
     # A game of matchday 12 put off to 22 Dec, one of matchday 19 brought forward to 23 Dec: neither is the last round.
     rest12 = [game(12, f"2026-11-0{k}T14:00:00Z", videos=0) for k in (7, 7, 8, 8)]
-    rest19 = [game(19, f"2027-01-0{k}T14:00:00Z", videos=0) for k in (9, 9, 9, 9)]
+    rest19 = [dict(game(19, f"2027-01-0{k}T14:00:00Z", videos=0), status="TIMED") for k in (9, 9, 9, 9)]
     g, d = site.last_round(played + [game(12, "2026-12-22T19:00:00Z"), game(19, "2026-12-23T19:00:00Z")], rest12 + rest19)
     assert (g["round"]["md"], d.day) == (17, 20)
+
+
+def test_a_round_closed_without_a_page_is_the_last_round():
+    """The Championship after its matchday 25: no game with a page since matchday 22, and a title that said « J22 »
+    above a closed matchday 25. A round still being played, or to come, changes nothing."""
+    site.set_lang("fr")
+    played = [game(22, "2026-12-19T15:00:00Z")]
+    closed = [game(25, "2027-01-01T15:00:00Z", videos=0), game(25, "2027-01-01T12:30:00Z", videos=0)]
+    to_come = [dict(game(26, "2027-01-04T20:00:00Z", videos=0), status="TIMED")]
+    g, d = site.last_round(played, closed + to_come)
+    assert (g["round"]["md"], d.day) == (25, 1)
+    half = [closed[0], dict(closed[1], status="IN_PLAY")]
+    assert site.last_round(played, half + to_come)[0]["round"]["md"] == 22
+    assert site.last_round([], closed) is None  # a league without a video keeps its plain title
 
 
 GAMES = (game(38, "2026-09-28T19:00:00Z"), game(6, "2026-12-10T19:00:00Z", stage="LEAGUE_STAGE"),

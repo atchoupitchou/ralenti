@@ -1809,6 +1809,11 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
+def fr_n(n: int, word: str) -> str:
+    """« 1 but », « 2 buts », « 0 but »: French counts (forge, 2 Jan 2027: the MLS's final said « 1 buts »)."""
+    return f"{n} {word}{'s' if n > 1 else ''}"
+
+
 def under_way(current: list[dict]) -> tuple[list[dict], list[dict]]:
     """A round's games played, and the games it counts: those put off far from the others are not of its days (the
     league page's box leaves them out too: « 7 matchs », not 9, with two games moved to January)."""
@@ -2025,6 +2030,19 @@ def last_round(games: list[dict], others: list[dict] = ()) -> tuple[dict, dateti
         if league_round and abs(d - ds[len(ds) // 2]) > timedelta(days=4):
             continue
         if best is None or d > best[1]:
+            best = (g, d)
+    # A round closed since, none of whose games has a page (one version each, when two make a page): the league page
+    # lists it on top, and the title must not name an older one (the Championship said « J22 (19 déc.) » above
+    # its matchday 25, forge, 2 Jan 2027). Only a league's round, every game of it played, in a league that has videos.
+    status: dict[str, set] = {}
+    for g in [*games, *others]:
+        status.setdefault(round_label(g), set()).add(g.get("status"))
+    for g in others if best else ():
+        r = g.get("round") or {}
+        if r.get("night") or r.get("stage") not in (None, "REGULAR_SEASON", "LEAGUE_STAGE") or not (r.get("md") or g.get("matchday")):
+            continue
+        d, ds = when(g["date"]), sorted(dates[round_label(g)])
+        if status[round_label(g)] == {"FINISHED"} and abs(d - ds[len(ds) // 2]) <= timedelta(days=4) and d > best[1]:
             best = (g, d)
     return best
 
@@ -2290,9 +2308,9 @@ def round_stats(gs: list[dict], versions: bool = True) -> str:
         if versions:
             parts.append(plural("n_versions", sum(len(g.get("videos", [])) for g in gs)))
         return " · ".join(parts)
-    parts = [date_span(gs), f"{n} match{'s' if n > 1 else ''}", f"{sum(goals(g) for g in gs)} buts"]
+    parts = [date_span(gs), f"{n} match{'s' if n > 1 else ''}", fr_n(sum(goals(g) for g in gs), "but")]
     if versions:
-        parts.append(f"{sum(len(g.get('videos', [])) for g in gs)} versions")
+        parts.append(fr_n(sum(len(g.get('videos', [])) for g in gs), "version"))
     return " · ".join(parts)
 
 
@@ -2582,9 +2600,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     def n_goals(gs: list[dict]) -> str:
         if is_night(gs[0]):  # the NBA: its versions
             k = sum(len(g.get("videos", [])) for g in gs)
-            return f"{k} versions" if fr else plural("n_versions", k)
+            return fr_n(k, "version") if fr else plural("n_versions", k)
         k = sum(goals(g) for g in gs)
-        return f"{k} buts" if fr else plural("n_goals", k)
+        return fr_n(k, "but") if fr else plural("n_goals", k)
     cards = "".join(card(l, strip[l], " on" if l == latest else "", n_goals(strip[l])) for l in reversed(labels))
     if current:
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
