@@ -868,7 +868,7 @@ MOTION_CSS = """
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
 .thru { margin: -.2rem 0 .5rem; font-weight: 600; color: var(--ink); }
-.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; display: inline-block; }
 .r .tab { display: block; font-size: .72rem; color: var(--accent-ink); font-weight: 400; white-space: nowrap; }
 h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 25.1%, transparent); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 h1 a.tl:hover { text-decoration-color: var(--accent-line); }
@@ -1972,6 +1972,10 @@ details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem;
   .cards { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-right: var(--gutter); }
   details.nx summary { gap: .25rem .7rem; } details.nx summary .more { margin-left: 0; }
   .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr fit-content(4.6rem); } details.old summary b { width: auto; } details.old summary .x { display: none; } }
+/* A narrow phone: the word of a game put off or to come goes under the score; a cup's, whose names carry their
+   division, below 432 px (forge's measures, 2 Jan 2027: the grid's columns cannot go under their longest word). */
+@media (max-width: 22.49rem) { .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .r.etat .v { grid-column: 2 / -1; text-align: center; } }
+@media (max-width: 26.99rem) { .g:has(.dv) .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .g:has(.dv) .r.etat .v { grid-column: 2 / -1; text-align: center; } }
 """
 LEAGUE_CSS += NBA.CSS  # the sigles, the wider score column, the tabs, the standings
 
@@ -2644,7 +2648,7 @@ CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "
               "SEMI_FINALS", "FINAL"]
 BRACKET = CUP_STAGES[-4:]
 CUP_CSS = """
-.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; display: inline-block; }
 .r .tab { display: block; font-size: .72rem; color: var(--accent-ink); font-weight: 400; white-space: nowrap; }
 .tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid color-mix(in srgb, var(--ink) 14.12%, transparent); border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
 .tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: var(--ink2); cursor: pointer; }
