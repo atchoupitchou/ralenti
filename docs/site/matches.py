@@ -1981,6 +1981,7 @@ details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem;
    division, below 432 px (forge's measures, 2 Jan 2027: the grid's columns cannot go under their longest word). */
 @media (max-width: 22.49rem) { .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .r.etat .v { grid-column: 2 / -1; text-align: center; } }
 @media (max-width: 26.99rem) { .g:has(.dv) .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr; } .g:has(.dv) .r.etat .v { grid-column: 2 / -1; text-align: center; } }
+@media (max-width: 26.99rem) { .nx .g:has(.dv) .r.etat.av .v { display: none; } }
 """
 LEAGUE_CSS += NBA.CSS  # the sigles, the wider score column, the tabs, the standings
 
@@ -2268,7 +2269,10 @@ def row(league: str, g: dict) -> str:
     # box). Not « st », the NBA standings' grid (nba.py), which LEAGUE_CSS carries too (forge, 29 Dec 2026).
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):  # put off: greyed in its round (the user, 27 Dec 2026)
         return f'<div class="r nv etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
-    return f'<div class="r etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+    # « av »: the plain « à venir », which a cup's box on top already says in its heading (« 16 matchs · à venir »):
+    # not repeated under each line on a phone (UX, 2 Jan 2027); « reporté au », « bientôt », « en cours » stay.
+    av = " av" if g.get("status") in (None, "SCHEDULED", "TIMED") else ""
+    return f'<div class="r etat{av}" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
 
 
 def cup_tiers(tie: dict) -> tuple[str, str]:
