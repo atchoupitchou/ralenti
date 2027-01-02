@@ -254,7 +254,8 @@ def league_names(league: str) -> tuple[str, str]:
 FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé",
           "hl_short": "Le résumé court", "hl_long": "Le résumé long"}
 LANG_FR = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
-           "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec", "id": "indonésien"}
+           "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec", "id": "indonésien", "ja": "japonais",
+           "zh": "chinois"}
 
 
 class _ByLang(dict):
