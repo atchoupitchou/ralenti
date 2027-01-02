@@ -1565,9 +1565,9 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         # Fourth draft (the user, 2 Jan 2027: « oui, valide cette phrase. »): « visibles hors de France », true of a
         # league's or a club's own channel too, and where they are.
         inv = ("", "Ceci dit, il existe une version visible hors de France, accessible grâce à un VPN\u00a0commercial. "
-               "Elle est dans le tableau ci-dessous." if len(vids) == 1 else
+               "Elle est indiquée plus bas." if len(vids) == 1 else
                f"Ceci dit, il existe {len(vids)} versions visibles hors de France, accessibles grâce à un VPN\u00a0commercial. "
-               "Elles sont dans le tableau ci-dessous.", "Voir les résumés d’autres matchs")
+               "Elles sont listées plus bas.", "Voir les résumés d’autres matchs")
     elif fr:
         inv = ("Envie d’en voir d’autres ?", "", "Voir les derniers résumés")
     else:
