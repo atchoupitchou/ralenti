@@ -117,7 +117,7 @@ def article(post: dict, lang: str) -> str:
           "inLanguage": lang, "mainEntityOfPage": url, "image": f"{vpn.SITE}/assets/og-{lang.lower()}.jpg",
           "author": {"@type": "Person", "name": post["author"]},
           "publisher": {"@type": "Organization", "name": "Ralenti", "url": vpn.SITE + "/", "logo": vpn.SITE + "/assets/icon.svg"}}
-    html = vpn.page(lang, path, f'{post["short"][lang]} · {name}', a["first"], body, up, langs=post["langs"])
+    html = vpn.page(lang, path, f'{post["short"][lang]} · {name}', a["first"].replace("'", "’"), body, up, langs=post["langs"])
     return head_extra(html, f'<meta property="article:published_time" content="{iso}">\n{feed_link(lang, up)}'
                             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
@@ -134,7 +134,7 @@ def index(lang: str) -> str:
                      f'<p><a href="{post["slug"]}/">{typo(read_it, lang)}</a></p>\n</article>')
     body = (f'<div class="bl">\n<p class="crumbs"><a href="../">Ralenti</a> › {escape(name)}</p>\n<h1>{escape(name)}</h1>\n'
             f'<p class="intro">{typo(intro, lang)}</p>\n' + "\n".join(items) + "\n</div>")
-    return head_extra(vpn.page(lang, "blog/", name, desc, body, up, langs=bt.LANGS), feed_link(lang, up))
+    return head_extra(vpn.page(lang, "blog/", name, desc.replace("'", "’"), body, up, langs=bt.LANGS), feed_link(lang, up))
 
 
 def feed(lang: str) -> str:
@@ -145,10 +145,10 @@ def feed(lang: str) -> str:
     for post in bt.posts(lang):
         a = read(post, lang)
         when = format_datetime(datetime(*post["date"], 8, 0, tzinfo=timezone.utc))
-        items.append(f'<item><title>{escape(a["title"])}</title><link>{root}{post["slug"]}/</link><guid isPermaLink="true">{root}{post["slug"]}/</guid>'
-                     f'<pubDate>{when}</pubDate><description>{escape(a["first"])}</description></item>')
+        items.append(f'<item><title>{escape(a["title"].replace("'", "’"))}</title><link>{root}{post["slug"]}/</link><guid isPermaLink="true">{root}{post["slug"]}/</guid>'
+                     f'<pubDate>{when}</pubDate><description>{escape(a["first"].replace("'", "’"))}</description></item>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
-            f'<title>Ralenti · {escape(name)}</title><link>{root}</link><description>{escape(desc)}</description><language>{lang}</language>\n'
+            f'<title>Ralenti · {escape(name)}</title><link>{root}</link><description>{escape(desc.replace("'", "’"))}</description><language>{lang}</language>\n'
             f'<atom:link href="{root}feed.xml" rel="self" type="application/rss+xml"/>\n' + "\n".join(items) + "\n</channel></rss>\n")
 
 

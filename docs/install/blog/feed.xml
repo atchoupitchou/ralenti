@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>Ralenti · Blog</title><link>https://ralenti.app/blog/</link><description>Le blog de Ralenti : comment et pourquoi on fait Ralenti, et ce qu&#x27;on pense de l&#x27;actualité quand la tech se mêle de sport.</description><language>fr</language>
+<title>Ralenti · Blog</title><link>https://ralenti.app/blog/</link><description>Le blog de Ralenti : comment et pourquoi on fait Ralenti, et ce qu’on pense de l’actualité quand la tech se mêle de sport.</description><language>fr</language>
 <atom:link href="https://ralenti.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<item><title>Pas de compte, pas de pub, code ouvert : pourquoi on fait ces choix (et jusqu&#x27;à quand)</title><link>https://ralenti.app/blog/nos-choix/</link><guid isPermaLink="true">https://ralenti.app/blog/nos-choix/</guid><pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate><description>Sur Ralenti, tu peux choisir tes championnats et regarder tes résumés sans créer de compte, sans donner ton adresse e-mail et sans accepter une ribambelle de cookies.</description></item>
+<item><title>Pas de compte, pas de pub, code ouvert : pourquoi on fait ces choix (et jusqu’à quand)</title><link>https://ralenti.app/blog/nos-choix/</link><guid isPermaLink="true">https://ralenti.app/blog/nos-choix/</guid><pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate><description>Sur Ralenti, tu peux choisir tes championnats et regarder tes résumés sans créer de compte, sans donner ton adresse e-mail et sans accepter une ribambelle de cookies.</description></item>
 </channel></rss>
