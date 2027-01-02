@@ -14,6 +14,7 @@ no page lists every club, so no link pretends to.
 """
 from html import escape
 
+import blog_texts
 import news_texts
 import sitebar
 import suggest as suggest_form
@@ -143,10 +144,12 @@ FOLLOW = {
 }
 
 
-def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "live") -> tuple:
+def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "live", blog: bool = False) -> tuple:
     """(html, css) of the foot for a page in lang; up leads from the page to the site's root. version: "live" (the
     public version read from version.json when the page opens, as the home does: changelog.json also holds versions
-    still on the test channel), a version to print as it is, or None for no version."""
+    still on the test channel), a version to print as it is, or None for no version. blog=True: the « Blog » line under
+    « À propos », in the languages the blog exists in (blog_texts.LANGS); the install site's pages ask for it, the match
+    pages do not yet (each of them would be written again: to group with another rewrite)."""
     promise, part, browser, phone, comps, news, ask, indep, sources, licences, ver, aria = T[lang]
     country, about, legal, privacy, code, beta = OLD[lang]
     explore, on_tv, watch, _, _, _, _, vpn = sitebar.T[lang]
@@ -162,7 +165,9 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
                     (vroot + "vpn/pays/", e(country), "")]),
         col(explore, [(match, e(comps), "")] + [(match + a, e(n), "") for a, n in zip(("#football", "#basket", "#mma", "#chercher"), SPORTS[lang])]),
         col("Ralenti", [(root + "#nouveautes", f'{e(news)} <span class="ft-b">{e(beta)}</span>', ""),
-                        (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), ""), (vroot + "vpn/", e(vpn), "")]),
+                        (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), "")]
+            + ([(root + "blog/", e(blog_texts.UI[lang][0]), "")] if blog and lang in blog_texts.LANGS else [])
+            + [(vroot + "vpn/", e(vpn), "")]),
         col(part, [(ISSUES, e(ask), "")]
             + ([("#", e(suggest_form.T[lang][1]), ' onclick="if(window.sgOpen){sgOpen();return false}"')] if suggest else [])
             + [(CODE, e(code), ""), (THREADS, e(FOLLOW.get(lang, FOLLOW["en"])), ' target="_blank" rel="noopener"')]),

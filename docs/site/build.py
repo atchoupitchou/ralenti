@@ -2960,7 +2960,7 @@ def build() -> list[Path]:
         bar, bar_css = sitebar.site_bar(lang, up)
         # The form on French pages too, without its line: the foot's « Proposer une traduction » opens it (UX, 20 Dec 2026).
         sg, sg_css = suggest.suggest(lang, link=lang != "fr", version=suggest.fingerprint(strings, suggest.T.get(lang)))
-        foot, foot_css = sitefoot.site_foot(lang, up)
+        foot, foot_css = sitefoot.site_foot(lang, up, blog=True)
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", shots_exp=f"{up}assets/{shots_of(lang, 'explorer')}/", alternates=alternates,
@@ -2979,7 +2979,7 @@ def build() -> list[Path]:
     news_html = (NEWS_PAGE.replace("$$TITLES", json.dumps(news_t, ensure_ascii=False))
                  .replace("$$LANGS", json.dumps(LANGS))
                  .replace("$$BARS", "\n".join(f'<template id="sb-{l}">{b[0]}</template>' for l, b in zip(LANGS, bars)))
-                 .replace("$$FEET", "\n".join(f'<template id="sf-{l}">{sitefoot.site_foot(l, "../", suggest=False)[0]}</template>' for l in LANGS))
+                 .replace("$$FEET", "\n".join(f'<template id="sf-{l}">{sitefoot.site_foot(l, "../", suggest=False, blog=True)[0]}</template>' for l in LANGS))
                  .replace("</style>\n</head>", f"</style>\n<style>{bars[0][1]}{sitefoot.site_foot('fr', '../')[1]}</style>\n</head>", 1))
     news.write_text(news_html, encoding="utf-8")
     written.append(news)
@@ -3014,6 +3014,12 @@ def build() -> list[Path]:
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
     urls.append("  <url>\n    <loc>https://ralenti.app/nouveautes/</loc>\n  </url>")
     urls.append("  <url>\n    <loc>https://ralenti.app/privacy/</loc>\n  </url>")
+    # The blog (blog.py writes its pages): the list and each article, in the languages they exist in.
+    import blog_texts
+    for l in blog_texts.LANGS:
+        urls.append(f"  <url>\n    <loc>https://ralenti.app/{path(l)}blog/</loc>\n  </url>")
+        urls += [f"  <url>\n    <loc>https://ralenti.app/{path(l)}blog/{p['slug']}/</loc>\n    <lastmod>%04d-%02d-%02d</lastmod>\n  </url>" % p["date"]
+                 for p in blog_texts.posts(l)]
     sitemap = OUT / "sitemap.xml"
     sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

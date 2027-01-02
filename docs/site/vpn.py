@@ -416,7 +416,7 @@ def page(lang, path, title, description, body, up, langs=None):
     # « Une erreur de traduction ? Propose mieux »: the guide and the technique page, not in French (scope).
     sg, sg_css = (build.suggest.suggest(lang, version=build.suggest.fingerprint(t, build.suggest.T.get(lang)))
                   if lang != "fr" and path in ("vpn/", "vpn/technique/") else build.suggest.suggest(lang, link=False))  # the form alone: the foot opens it
-    foot, foot_css = build.sitefoot.site_foot(lang, up)
+    foot, foot_css = build.sitefoot.site_foot(lang, up, blog=True)
     return build.latin_name(build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
                            description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
                            css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],

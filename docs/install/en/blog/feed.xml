@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Ralenti · Blog</title><link>https://ralenti.app/en/blog/</link><description>The Ralenti blog: how and why we make Ralenti, and what we make of the news when tech gets mixed up in sport.</description><language>en</language>
+<atom:link href="https://ralenti.app/en/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>No account, no ads, open code: why we made these choices (and for how long)</title><link>https://ralenti.app/en/blog/nos-choix/</link><guid isPermaLink="true">https://ralenti.app/en/blog/nos-choix/</guid><pubDate>Sat, 02 Jan 2027 08:00:00 +0000</pubDate><description>On Ralenti, you can pick your leagues and watch your highlights without creating an account, without giving your email address and without accepting a pile of cookies.</description></item>
+</channel></rss>

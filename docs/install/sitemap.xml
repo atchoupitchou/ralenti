@@ -364,4 +364,18 @@
   <url>
     <loc>https://ralenti.app/privacy/</loc>
   </url>
+  <url>
+    <loc>https://ralenti.app/blog/</loc>
+  </url>
+  <url>
+    <loc>https://ralenti.app/blog/nos-choix/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://ralenti.app/en/blog/</loc>
+  </url>
+  <url>
+    <loc>https://ralenti.app/en/blog/nos-choix/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
 </urlset>
